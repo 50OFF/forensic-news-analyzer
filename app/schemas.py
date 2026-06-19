@@ -12,3 +12,4 @@ class NewsItem(BaseModel):
 
 class NewsBatch(BaseModel):
     items: list[NewsItem]
+    

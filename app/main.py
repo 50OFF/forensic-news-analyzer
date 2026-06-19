@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.clustering import cluster_news
 from app.schemas import NewsBatch
 
 app = FastAPI(
@@ -14,6 +15,6 @@ def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.post("/news")
-def upload_news(batch: NewsBatch) -> dict[str, int]:
-    return {"received": len(batch.items)}
+@app.post("/cluster")
+def cluster(batch: NewsBatch):
+    return cluster_news(batch.items)
