@@ -24,3 +24,11 @@ def cluster(batch: NewsBatch):
 @app.post("/sentiment")
 def sentiment(batch: NewsBatch):
     return rank_news_sentiment(batch.items)
+
+
+@app.post("/analyze")
+def analyze(batch: NewsBatch):
+    return {
+        "clusters": cluster_news(batch.items),
+        "sentiment_ranking": rank_news_sentiment(batch.items),
+    }
