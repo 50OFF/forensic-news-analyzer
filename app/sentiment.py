@@ -1,4 +1,4 @@
-from app.schemas import NewsItem
+from app.schemas import RawNewsItem
 
 
 NEGATIVE_WORDS = {
@@ -38,7 +38,7 @@ POSITIVE_WORDS = {
 }
 
 
-def calculate_sentiment_score(news: NewsItem) -> float:
+def calculate_sentiment_score(news: RawNewsItem) -> float:
     text = f"{news.title} {news.text}".lower()
 
     positive_count = sum(1 for word in POSITIVE_WORDS if word in text)
@@ -64,7 +64,7 @@ def get_sentiment_label(score: float) -> str:
     return "neutral"
 
 
-def rank_news_sentiment(news_items: list[NewsItem]) -> list[dict]:
+def rank_news_sentiment(news_items: list[RawNewsItem]) -> list[dict]:
     result = []
 
     for news in news_items:

@@ -1,16 +1,21 @@
 from collections import defaultdict
 
-from app.schemas import NewsItem
+from app.extraction import enrich_news
+from app.schemas import RawNewsItem
 
 
-def cluster_news(news_items: list[NewsItem]) -> list[dict]:
+UNKNOWN_VALUE = "unknown"
+
+
+def cluster_news(news_items: list[RawNewsItem]) -> list[dict]:
+    enriched_news = enrich_news(news_items)
     clusters = defaultdict(list)
 
-    for news in news_items:
+    for news in enriched_news:
         cluster_key = (
-            news.company.lower(),
-            news.location.lower(),
-            news.industry.lower(),
+            news.attributes.company or UNKNOWN_VALUE,
+            news.attributes.location or UNKNOWN_VALUE,
+            news.attributes.industry or UNKNOWN_VALUE,
         )
 
         clusters[cluster_key].append(news.id)
